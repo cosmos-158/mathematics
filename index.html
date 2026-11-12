@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Equation of Love ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg,#ffe5ef,#e9e2ff,#dff5ff);
+  color: #65516f;
+}
+
+.card {
+  width: min(90%,470px);
+  padding: 42px 27px;
+  text-align: center;
+  background: rgba(255,255,255,.82);
+  border: 2px solid white;
+  border-radius: 30px;
+  box-shadow: 0 15px 50px rgba(153,110,180,.18);
+  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 2;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.emoji {
+  font-size: 62px;
+  margin-bottom: 18px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 29px;
+  color: #e879aa;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.highlight {
+  color: #d96f9f;
+  font-weight: 700;
+}
+
+button {
+  font-family: 'Quicksand',sans-serif;
+  border: none;
+  padding: 14px 27px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:hover {
+  transform: scale(1.06);
+}
+
+.primary {
+  color: white;
+  background: linear-gradient(120deg,#f28db8,#b49af2);
+  box-shadow: 0 6px 18px #e7b4d5;
+}
+
+.secondary {
+  background: #f1eafa;
+  color: #9477b5;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 25px;
+  min-height: 55px;
+}
+
+.hidden {
+  display: none;
+}
+
+.small {
+  font-size: 12px;
+  opacity: .65;
+  margin-top: 22px;
+}
+
+.footer {
+  font-size: 12px;
+  color: #b18dbb;
+  margin-top: 25px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* NO BUTTON */
+
+
+#noBtn {
+  position: relative;
+  white-space: nowrap;
+  transition: left 0.15s ease, top 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: default;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<div class="card" id="welcome">
+
+  <div class="emoji">🐱💙</div>
+
+  <h1>Hi Cutie Doraemon!</h1>
+
+  <p>
+    Welcome to the new chapter where we will learn
+    <span class="highlight">Equation of Love</span>
+    together.
+
+    <br><br>
+
+    A little mathematics, a little magic,
+    and some unexpected adventures.
+
+    <br><br>
+
+    Ready to begin?
+  </p>
+
+  <button class="primary" onclick="begin()">
+    Click here to begin the first chapter ♡
+  </button>
+
+  <div class="footer">
+    A little something for you ✨
+  </div>
+
+</div>
+
+
+<!-- CHAPTER ONE -->
+
+<div class="card hidden" id="chapter">
+
+  <div class="emoji">🌷</div>
+
+  <h1>Chapter 01: The First Question</h1>
+
+  <p>
+    Well, before we get into all the equations,
+    there's one little question.
+
+    <br><br>
+
+    <span class="highlight">
+      Can I kiss that little mole on your cheek?
+    </span>
+
+    <br><br>
+
+    Seems like an important part of our syllabus.
+  </p>
+
+  <div class="buttons">
+
+    <button class="primary" onclick="sayYes()">
+      YES ♡
+    </button>
+
+    <button class="secondary" id="noBtn" type="button" tabindex="-1">
+      NO 🙈
+    </button>
+
+  </div>
+
+  <div class="small">
+    Choose wisely... or just follow your heart.
+  </div>
+
+</div>
+
+
+<!-- SUCCESS PAGE -->
+
+<div class="card hidden" id="success">
+
+  <div class="emoji">🌸</div>
+
+  <h1>Hurray!!!</h1>
+
+  <p>
+    Well, that's a pretty good start.
+
+    <br><br>
+
+    Now let's do this!
+
+    <br><br>
+
+    We need to complete this first task before
+    we can move on to the next chapters.
+
+    <br><br>
+
+    <span class="highlight">
+      Chapter 01: Officially in progress.
+    </span>
+  </p>
+
+  <div style="font-size:30px">
+    ✨ ♡ ✨
+  </div>
+
+  <div class="footer">
+    To be continued...
+  </div>
+
+</div>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(id) {
+
+  document.querySelectorAll('.card').forEach(card => {
+    card.classList.add('hidden');
+  });
+
+  document.getElementById(id).classList.remove('hidden');
+
+}
+
+function begin() {
+  showPage('chapter');
+}
+
+function sayYes() {
+
+  showPage('success');
+
+  celebration();
+
+}
+
+
+// RUNAWAY NO BUTTON
+
+const noBtn = document.getElementById('noBtn');
+const chapter = document.getElementById('chapter');
+
+let hasMoved = false;
+let lastMove = 0;
+
+function dodgeNoButton() {
+  if (Date.now() - lastMove < 130) return;
+  lastMove = Date.now();
+
+  const card = chapter.getBoundingClientRect();
+  const btn = noBtn.getBoundingClientRect();
+
+  // First time: preserve current position before moving
+  if (!hasMoved) {
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = (btn.left - card.left) + 'px';
+    noBtn.style.top = (btn.top - card.top) + 'px';
+    hasMoved = true;
+  }
+
+  const padding = 15;
+
+  const maxX = card.width - btn.width - padding;
+  const maxY = card.height - btn.height - padding;
+
+  let x, y;
+  let attempts = 0;
+
+  do {
+    x = padding + Math.random() * (maxX - padding);
+    y = padding + Math.random() * (maxY - padding);
+
+    attempts++;
+  } while (
+    attempts < 50 &&
+    Math.hypot(
+      x - parseFloat(noBtn.style.left),
+      y - parseFloat(noBtn.style.top)
+    ) < 130
+  );
+
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+}
+
+// Cursor approaches NO button
+document.addEventListener('pointermove', (event) => {
+  if (
+    chapter.classList.contains('hidden') ||
+    event.pointerType !== 'mouse'
+  ) return;
+
+  const rect = noBtn.getBoundingClientRect();
+
+  const nearestX = Math.max(
+    rect.left,
+    Math.min(event.clientX, rect.right)
+  );
+
+  const nearestY = Math.max(
+    rect.top,
+    Math.min(event.clientY, rect.bottom)
+  );
+
+  const distance = Math.hypot(
+    event.clientX - nearestX,
+    event.clientY - nearestY
+  );
+
+  if (distance < 90) {
+    dodgeNoButton();
+  }
+});
+
+// Fallback if cursor reaches button
+noBtn.addEventListener('pointerenter', dodgeNoButton);
+
+// NO can never be clicked successfully
+noBtn.addEventListener('click', (event) => {
+  event.preventDefault();
+  dodgeNoButton();
+});
+
+// Mobile support
+noBtn.addEventListener('touchstart', (event) => {
+  event.preventDefault();
+  dodgeNoButton();
+}, { passive: false });
+
+// FLOATING HEARTS
+
+const symbols = ['♡','💗','💕','✨','🌸'];
+
+function createHeart() {
+
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+
+  heart.innerHTML =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  heart.style.fontSize =
+    (15 + Math.random() * 20) + 'px';
+
+  heart.style.animationDuration =
+    (5 + Math.random() * 5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+
+}
+
+setInterval(createHeart, 600);
+
+
+// CELEBRATION
+
+function celebration() {
+
+  for (let i = 0; i < 35; i++) {
+
+    setTimeout(createHeart, i * 100);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
