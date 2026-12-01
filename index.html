@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 
 <style>
-
 * {
   margin: 0;
   padding: 0;
@@ -19,10 +18,11 @@
 
 body {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 25px 0;
   font-family: 'Quicksand', sans-serif;
   background: linear-gradient(135deg,#ffe5ef,#e9e2ff,#dff5ff);
   color: #65516f;
@@ -30,9 +30,9 @@ body {
 
 .card {
   width: min(90%,470px);
-  padding: 42px 27px;
+  padding: 35px 26px;
   text-align: center;
-  background: rgba(255,255,255,.82);
+  background: rgba(255,255,255,.88);
   border: 2px solid white;
   border-radius: 30px;
   box-shadow: 0 15px 50px rgba(153,110,180,.18);
@@ -54,29 +54,27 @@ body {
 }
 
 .emoji {
-  font-size: 62px;
-  margin-bottom: 18px;
+  font-size: 58px;
+  margin-bottom: 15px;
   animation: bounce 2s infinite;
 }
 
 @keyframes bounce {
-  50% {
-    transform: translateY(-9px);
-  }
+  50% { transform: translateY(-9px); }
 }
 
 h1 {
-  font-family: 'Pacifico', cursive;
-  font-size: 29px;
+  font-family: 'Pacifico',cursive;
+  font-size: 27px;
   color: #e879aa;
   font-weight: normal;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 p {
-  font-size: 15px;
-  line-height: 1.9;
-  margin-bottom: 25px;
+  font-size: 14px;
+  line-height: 1.95;
+  margin-bottom: 18px;
 }
 
 .highlight {
@@ -87,16 +85,16 @@ p {
 button {
   font-family: 'Quicksand',sans-serif;
   border: none;
-  padding: 14px 27px;
+  padding: 13px 23px;
   border-radius: 30px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: .25s;
+  transition: transform .25s, background .25s;
 }
 
 button:hover {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .primary {
@@ -114,25 +112,131 @@ button:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 18px;
-  margin-top: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 23px;
   min-height: 55px;
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 .small {
-  font-size: 12px;
+  font-size: 11px;
   opacity: .65;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .footer {
   font-size: 12px;
   color: #b18dbb;
-  margin-top: 25px;
+  margin-top: 23px;
+}
+
+.chapter-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #b18dbb;
+}
+
+.progress {
+  width: 100%;
+  height: 6px;
+  background: #f2e5f2;
+  border-radius: 20px;
+  margin: 13px 0 22px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,#f28db8,#b49af2);
+  border-radius: 20px;
+}
+
+.story-box {
+  background: #fff5f9;
+  border: 1px solid #f8dfeb;
+  border-radius: 18px;
+  padding: 17px;
+  margin: 17px 0;
+  text-align: left;
+}
+
+.story-box p {
+  margin-bottom: 12px;
+}
+
+.story-box p:last-child {
+  margin-bottom: 0;
+}
+
+.prerequisite {
+  background: #fff3f8;
+  border: 1px solid #f8d7e8;
+  border-radius: 18px;
+  padding: 18px;
+  text-align: left;
+  margin: 18px 0;
+}
+
+.prerequisite-item {
+  margin-bottom: 18px;
+}
+
+.prerequisite-item:last-child {
+  margin-bottom: 0;
+}
+
+.prerequisite-item strong {
+  font-size: 14px;
+  color: #d96f9f;
+}
+
+.prerequisite-item p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 5px 0 0;
+}
+
+.roadmap-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 3px;
+  border-bottom: 1px solid #f3e9f3;
+  text-align: left;
+  font-size: 13px;
+}
+
+.number {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #f1eafa;
+  color: #a184bd;
+  font-weight: 700;
+}
+
+.done .number {
+  background: #fce0ed;
+  color: #d96f9f;
+}
+
+#noBtn {
+  position: relative;
+  white-space: nowrap;
+  transition: left 0.15s ease, top 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: default;
 }
 
 .heart {
@@ -150,20 +254,19 @@ button:hover {
   }
 }
 
-/* NO BUTTON */
+@media(max-width:380px) {
+  .card {
+    padding: 28px 18px;
+  }
 
+  h1 {
+    font-size: 24px;
+  }
 
-#noBtn {
-  position: relative;
-  white-space: nowrap;
-  transition: left 0.15s ease, top 0.15s ease;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: none;
-  cursor: default;
+  .buttons {
+    gap: 10px;
+  }
 }
-
-
 </style>
 </head>
 
@@ -178,68 +281,538 @@ button:hover {
   <h1>Hi Cutie Doraemon!</h1>
 
   <p>
-    Welcome to the new chapter where we will learn
-    <span class="highlight">Equation of Love</span>
-    together.
+    Welcome to our little universe.
 
     <br><br>
 
-    A little mathematics, a little magic,
-    and some unexpected adventures.
+    A story of two people, a little mathematics,
+    unexpected coincidences and some
+    <span class="highlight">beautiful mischief.</span>
 
     <br><br>
 
-    Ready to begin?
+    They say everything happens for a reason.
+
+    <br>
+    Maybe it's time we discover ours.
+
+    <br><br>
+
+    Ready to turn the next page?
   </p>
 
-  <button class="primary" onclick="begin()">
-    Click here to begin the first chapter ♡
+  <button class="primary" onclick="showPage('chapter1')">
+    Let's begin our story ♡
   </button>
 
   <div class="footer">
-    A little something for you ✨
+    Made with a little extra love, just for you ✨
   </div>
 
 </div>
 
 
-<!-- CHAPTER ONE -->
+<!-- CHAPTER 01 -->
 
-<div class="card hidden" id="chapter">
+<div class="card hidden" id="chapter1">
 
-  <div class="emoji">🌷</div>
+  <div class="chapter-label">THE EQUATION OF LOVE · CHAPTER 01</div>
 
-  <h1>Chapter 01: The First Question</h1>
+  <div class="progress">
+    <div class="progress-fill" style="width:10%"></div>
+  </div>
+
+  <div class="emoji">🌷🚉</div>
+
+  <h1>Chapter 01: The Divine Excuse</h1>
 
   <p>
-    Well, before we get into all the equations,
-    there's one little question.
+    Sometimes, God has His own plans.
+
+    <br><br>
+
+    And sometimes, He uses the most unexpected
+    excuses to bring two people together.
+  </p>
+
+  <div class="story-box">
+
+    <p>
+      It all started when a certain cutie
+      from <span class="highlight">Lonavala</span>
+      had some office work in the city.
+    </p>
+
+    <p>
+      Officially, it was just an office visit.
+
+      <br><br>
+
+      But Batman has a different theory...
+    </p>
+
+    <p>
+      <span class="highlight">
+        Maybe the office work was just an excuse.
+        Maybe this meeting was already written somewhere.
+      </span>
+    </p>
+
+    <p>
+      And so, Batman decided to pick up
+      his favourite person from the railway station.
+    </p>
+
+  </div>
+
+  <div class="emoji">🦇💭</div>
+
+  <h1>The Batman's Nervous Thoughts</h1>
+
+  <p>
+    On his way to the station, Batman had
+    approximately 10,000 thoughts running
+    through his mind.
+  </p>
+
+  <div class="story-box">
+
+    <p>Will she like the way I look?</p>
+    <p>Will everything go as planned?</p>
+    <p>What if I say something silly?</p>
+    <p>What if I accidentally hurt her?</p>
+
+    <p>
+      And most importantly...
+
+      <br><br>
+
+      <span class="highlight">
+        What if she doesn't realise how special
+        she is to me?
+      </span>
+    </p>
+
+  </div>
+
+  <p>
+    But then, there she was.
+
+    <br><br>
+
+    The moment Batman saw her, all those
+    carefully prepared thoughts suddenly
+    became a little less important.
+  </p>
+
+  <div class="emoji">🚕💗</div>
+
+  <h1>The First Little Sparks</h1>
+
+  <p>
+    From the station, you both took a cab
+    to the guesthouse.
+
+    <br><br>
+
+    Batman finally gathered some courage
+    and started flirting a little.
+
+    <br><br>
+
+    And then came that adorable moment...
 
     <br><br>
 
     <span class="highlight">
-      Can I kiss that little mole on your cheek?
+      She turned towards the window and smiled.
     </span>
 
     <br><br>
 
-    Seems like an important part of our syllabus.
+    Now Batman isn't sure whether she was
+    blushing or just trying to hide her smile.
+
+    <br>
+    But he definitely noticed it. 😌
+  </p>
+
+  <div class="emoji">📸🎬</div>
+
+  <h1>The Movie & The Moment</h1>
+
+  <p>
+    Next came the auto ride to the movie theatre.
+
+    <br><br>
+
+    A few pictures together, a few smiles,
+    and memories quietly being created
+    along the way.
+
+    <br><br>
+
+    But Batman was waiting for something.
+
+    <br>
+    Something that required a little courage.
+  </p>
+
+  <div class="story-box">
+
+    <p>
+      Inside the theatre, amidst all the movie
+      scenes, Batman finally gathered enough
+      courage to hold her hand.
+    </p>
+
+    <p>
+      And then...
+
+      <br><br>
+
+      <span class="highlight">
+        She leaned against his arms.
+      </span>
+    </p>
+
+    <p>
+      For a moment, everything else just faded.
+
+      <br><br>
+
+      No overthinking. No nervousness.
+      No wondering what to say next.
+
+      <br><br>
+
+      Just her, him, and a moment
+      he wished could last a little longer.
+    </p>
+
+    <p>
+      <span class="highlight">
+        Perhaps that was the most beautiful
+        scene of the entire movie.
+      </span>
+    </p>
+
+  </div>
+
+  <div class="emoji">🌙😘</div>
+
+  <h1>The Unexpected Extension</h1>
+
+  <p>
+    Eventually, it was time for Batman
+    to drop his favourite person back
+    to the guesthouse.
+
+    <br><br>
+
+    But honestly?
+
+    <br>
+    He wasn't ready to say goodbye.
+
+    <br><br>
+
+    He wished time would slow down.
+    He wished the journey was a little longer.
+
+    <br><br>
+
+    And then, almost like someone
+    had listened to his little prayer...
+  </p>
+
+  <div class="story-box">
+
+    <p style="text-align:center;font-size:16px">
+      <span class="highlight">
+        "Kitna time dikha ra auto se.
+        Ruk jao thodi der baad kar lena."
+      </span>
+    </p>
+
+    <p>
+      And just like that, the evening
+      got a beautiful little extension.
+    </p>
+
+  </div>
+
+  <p>
+    Some sweet moments followed.
+
+    <br><br>
+
+    A little more flirting, a little more closeness,
+    the kiss that Batman had been waiting for...
+
+    <br><br>
+
+    And of course, a little more shararat
+    than the cutie had probably expected. 🙈
+
+    <br><br>
+
+    <span class="highlight">
+      Mission: First Kiss — Successfully Completed.
+    </span>
+  </p>
+
+  <div style="font-size:30px">💗✨🌷</div>
+
+  <p>
+    And that, my dear Doraemon,
+    was how our first chapter came to an end.
+
+    <br><br>
+
+    What started as an office visit
+    turned into a memory worth keeping forever.
+  </p>
+
+  <div class="buttons">
+    <button class="primary" onclick="showPage('chapter2')">
+      But the story continues... →
+    </button>
+  </div>
+
+  <div class="footer">
+    Chapter 01 · First Kiss Prerequisite Completed ♡
+  </div>
+
+</div>
+
+
+<!-- CHAPTER 02 -->
+
+<div class="card hidden" id="chapter2">
+
+  <div class="chapter-label">THE EQUATION OF LOVE · CHAPTER 02</div>
+
+  <div class="progress">
+    <div class="progress-fill" style="width:20%"></div>
+  </div>
+
+  <div class="emoji">🚆🦇</div>
+
+  <h1>Chapter 02: The Reverse Journey</h1>
+
+  <p>
+    Well, well, well...
+
+    <br><br>
+
+    In the first chapter, the cutie travelled
+    all the way from Lonavala.
+
+    <br><br>
+
+    But this time...
+
+    <br><br>
+
+    <span class="highlight">
+      Batman is coming to Lonavala!
+    </span>
+  </p>
+
+  <div class="story-box">
+
+    <p>
+      Yes, you read that right, madam. 😏
+    </p>
+
+    <p>
+      This time, Batman is boarding a train
+      and making his way to Lonavala.
+    </p>
+
+    <p>
+      And since Doraemon has the wheels and Batman 
+      has the company, I’m officially claiming the 
+      passenger seat for our little Lonavala adventure.
+    </p>
+
+    <p>
+      But let's get one thing clear...
+    </p>
+
+    <p>
+      <span class="highlight">
+        The journey might be by train,
+        but the plans are definitely worth the distance.
+      </span>
+    </p>
+
+  </div>
+
+  <div class="emoji">😏💗</div>
+
+  <h1>Batman Has Some Terms & Conditions</h1>
+
+  <p>
+    The first chapter established one thing:
+
+    <br><br>
+
+    Batman is quite fond of his Doraemon.
+
+    <br><br>
+
+    But this time, the equation changes.
+
+    <br><br>
+
+    <span class="highlight">
+      I don't travel all this way just
+      to exchange formal greetings.
+    </span>
+
+    <br><br>
+
+    I intend to steal some smiles,
+    claim my share of hugs, make you blush
+    a little and create memories worth keeping.
+  </p>
+
+  <div class="story-box">
+
+    <p style="text-align:center">
+      <span class="highlight">
+        Welcome to Level 2:
+        A Little More Dangerous for the Heart. 🦇
+      </span>
+    </p>
+
+  </div>
+
+  <div class="prerequisite">
+
+    <div class="prerequisite-item">
+
+      <strong>01. The Hug & Fragrance Protocol 🤗</strong>
+
+      <p>
+        One proper, tight hug. Not those formal, 
+        two-second hugs. 
+        Batman believes some moments 
+        deserve to last a little longer.
+
+        <br><br>
+
+        And the mission is to become so 
+        familiar with each other's 
+        fragrance that even after goodbye, 
+        a little reminder of each other stays behind.
+      </p>
+
+    </div>
+
+    <div class="prerequisite-item">
+
+      <strong>02. The Zero-Distance Policy 😏</strong>
+
+      <p>
+        When Batman and Doraemon are together, 
+        unnecessary distance is strictly prohibited.
+
+
+        <br><br>
+
+        Come closer, steal his arm, and let
+        batman pull her cutie close for hugs.
+
+        <br><br>
+
+        Consider personal space temporarily
+        negotiable. Batman intends to make
+        the most of his time with his Doraemon.
+      </p>
+
+    </div>
+
+    <div class="prerequisite-item">
+
+      <strong>03. The Kiss Privilege & Cuddle Contract 💋</strong>
+
+      <p>
+        The previous chapter established
+        the basics. This chapter calls for
+        an upgrade.
+
+        <br><br>
+
+        More kisses, more chemistry,
+        longer cuddles and absolutely
+        no shortage of affection.
+
+        <br><br>
+
+        Your favourite place might just become
+        my arms. And honestly, I don't intend
+        to complain if you decide to stay there.
+
+        <br><br>
+
+        All subject to one important condition:
+        batman won't do anything to hurt his cutie. ❤️
+        Though this boy is shararti so shararat level will go up.
+        Thanks for signing the contract !!!.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="story-box">
+
+    <p style="text-align:center">
+
+      <span class="highlight">
+        "I don't want the distance between us
+        to be measured in inches this time.
+
+        I want us to forget that distance
+        ever existed."
+      </span>
+
+    </p>
+
+  </div>
+
+  <p>
+    So, Miss Doraemon...
+
+    <br><br>
+
+    The train ticket is the easy part.
+    Getting enough time with you is the real mission.
+
+    <br><br>
+
+    <span class="highlight">
+      Are you ready to welcome your Batman?
+    </span> 🦇
   </p>
 
   <div class="buttons">
 
     <button class="primary" onclick="sayYes()">
-      YES ♡
+      APPROVED! ♡
     </button>
 
-    <button class="secondary" id="noBtn" type="button" tabindex="-1">
+    <button class="secondary" id="noBtn" type="button">
       NO 🙈
     </button>
 
   </div>
 
   <div class="small">
-    Choose wisely... or just follow your heart.
+    The NO button seems a little nervous around Batman. 😂
   </div>
 
 </div>
@@ -249,36 +822,84 @@ button:hover {
 
 <div class="card hidden" id="success">
 
-  <div class="emoji">🌸</div>
+  <div class="emoji">🥳💗</div>
 
-  <h1>Hurray!!!</h1>
+  <h1>Mission Approved!</h1>
 
   <p>
-    Well, that's a pretty good start.
+    Excellent decision, Miss Doraemon!
 
     <br><br>
 
-    Now let's do this!
-
-    <br><br>
-
-    We need to complete this first task before
-    we can move on to the next chapters.
+    Your prerequisites have been
+    officially acknowledged.
 
     <br><br>
 
     <span class="highlight">
-      Chapter 01: Officially in progress.
+      Batman's Lonavala Mission:
+      APPROVED.
+    </span>
+
+    <br><br>
+
+    Batman will handle the train journey.
+
+    <br>
+    Doraemon will handle the driving.
+
+    <br>
+    And both will handle making
+    some beautiful memories.
+  </p>
+
+  <div style="font-size:32px">🚆🚗💗🦇</div>
+
+  <p>
+    Little does Doraemon know...
+
+    <br><br>
+
+    <span class="highlight">
+      The actual adventure begins
+      when Batman reaches Lonavala.
     </span>
   </p>
 
-  <div style="font-size:30px">
-    ✨ ♡ ✨
-  </div>
+  <button class="primary" onclick="showPage('roadmap')">
+    What's coming next? →
+  </button>
 
-  <div class="footer">
-    To be continued...
-  </div>
+  <div class="footer">Chapter 02 · Unlocked ♡</div>
+
+</div>
+
+
+<!-- UPCOMING CHAPTERS -->
+
+<div class="card hidden" id="roadmap">
+
+  <div class="emoji">📖✨</div>
+
+  <h1>Our Storybook</h1>
+
+  <p>
+    Two chapters, countless butterflies
+    and a whole lot of memories waiting
+    to be created.
+  </p>
+
+  <div id="chapterList"></div>
+
+  <p style="margin-top:20px">
+    <span class="highlight">
+      Some stories don't need a final chapter.
+      They just need two people who keep
+      choosing to turn the page.
+    </span>
+  </p>
+
+  <div class="footer">To be continued... ♡</div>
 
 </div>
 
@@ -295,11 +916,15 @@ function showPage(id) {
 
   document.getElementById(id).classList.remove('hidden');
 
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
 }
 
-function begin() {
-  showPage('chapter');
-}
+
+// CHAPTER 02 SUCCESS
 
 function sayYes() {
 
@@ -310,58 +935,80 @@ function sayYes() {
 }
 
 
-// RUNAWAY NO BUTTON
+// NO BUTTON: SMALL MOVEMENT AWAY FROM CURSOR
 
 const noBtn = document.getElementById('noBtn');
-const chapter = document.getElementById('chapter');
+const chapter2 = document.getElementById('chapter2');
 
-let hasMoved = false;
 let lastMove = 0;
 
-function dodgeNoButton() {
-  if (Date.now() - lastMove < 130) return;
+function dodgeNoButton(event) {
+
+  if (chapter2.classList.contains('hidden')) return;
+
+  if (Date.now() - lastMove < 180) return;
+
   lastMove = Date.now();
 
-  const card = chapter.getBoundingClientRect();
-  const btn = noBtn.getBoundingClientRect();
+  const rect = noBtn.getBoundingClientRect();
 
-  // First time: preserve current position before moving
-  if (!hasMoved) {
-    noBtn.style.position = 'absolute';
-    noBtn.style.left = (btn.left - card.left) + 'px';
-    noBtn.style.top = (btn.top - card.top) + 'px';
-    hasMoved = true;
-  }
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
 
-  const padding = 15;
+  let dx = centerX - event.clientX;
+  let dy = centerY - event.clientY;
 
-  const maxX = card.width - btn.width - padding;
-  const maxY = card.height - btn.height - padding;
+  const distance = Math.hypot(dx, dy) || 1;
 
-  let x, y;
-  let attempts = 0;
+  // Move just a little away from the cursor
+  const moveDistance = 35;
 
-  do {
-    x = padding + Math.random() * (maxX - padding);
-    y = padding + Math.random() * (maxY - padding);
+  const moveX = (dx / distance) * moveDistance;
+  const moveY = (dy / distance) * moveDistance;
 
-    attempts++;
-  } while (
-    attempts < 50 &&
-    Math.hypot(
-      x - parseFloat(noBtn.style.left),
-      y - parseFloat(noBtn.style.top)
-    ) < 130
+  const currentX = parseFloat(noBtn.style.left) || 0;
+  const currentY = parseFloat(noBtn.style.top) || 0;
+
+  // Keep the button within the chapter card
+  const cardRect = chapter2.getBoundingClientRect();
+
+  const maxX = cardRect.width - rect.width - 10;
+  const maxY = cardRect.height - rect.height - 10;
+
+  const nextX = Math.max(
+    10,
+    Math.min(maxX, currentX + moveX)
   );
 
-  noBtn.style.left = x + 'px';
-  noBtn.style.top = y + 'px';
+  const nextY = Math.max(
+    10,
+    Math.min(maxY, currentY + moveY)
+  );
+
+  // Set its initial position relative to the card
+  if (noBtn.style.position !== 'absolute') {
+
+    noBtn.style.position = 'absolute';
+
+    noBtn.style.left = (rect.left - cardRect.left) + 'px';
+    noBtn.style.top = (rect.top - cardRect.top) + 'px';
+
+    return;
+  }
+
+  noBtn.style.left = nextX + 'px';
+  noBtn.style.top = nextY + 'px';
+
 }
 
-// Cursor approaches NO button
-document.addEventListener('pointermove', (event) => {
+
+// Only move when cursor gets close.
+// Button stays visible and clickable.
+
+document.addEventListener('pointermove', event => {
+
   if (
-    chapter.classList.contains('hidden') ||
+    chapter2.classList.contains('hidden') ||
     event.pointerType !== 'mouse'
   ) return;
 
@@ -382,25 +1029,82 @@ document.addEventListener('pointermove', (event) => {
     event.clientY - nearestY
   );
 
-  if (distance < 90) {
-    dodgeNoButton();
+  if (distance < 55) {
+    dodgeNoButton(event);
   }
+
 });
 
-// Fallback if cursor reaches button
-noBtn.addEventListener('pointerenter', dodgeNoButton);
 
-// NO can never be clicked successfully
-noBtn.addEventListener('click', (event) => {
-  event.preventDefault();
-  dodgeNoButton();
+// NO BUTTON REMAINS CLICKABLE
+noBtn.addEventListener('click', () => {
+
+  alert(
+    "Hmm... interesting choice, madam. 😂\n\n" +
+    "Batman believes you might reconsider. 🦇💗"
+  );
+
 });
 
-// Mobile support
-noBtn.addEventListener('touchstart', (event) => {
-  event.preventDefault();
-  dodgeNoButton();
-}, { passive: false });
+
+// ROADMAP
+
+const chapters = [
+
+  ["01","The Divine Excuse","Completed"],
+  ["02","The Reverse Journey","Unlocked"],
+  ["03","The Lonavala Expedition","Locked"],
+  ["04","The Missing Hug Theory","Locked"],
+  ["05","The Chemistry Experiment","Locked"],
+  ["06","The Unplanned Adventure","Locked"],
+  ["07","The Butterflies Effect","Locked"],
+  ["08","The Beautiful Chaos","Locked"],
+  ["09","The Final Equation","Locked"],
+  ["10","Forever & Beyond","Locked"]
+
+];
+
+function renderRoadmap() {
+
+  const list = document.getElementById('chapterList');
+
+  chapters.forEach(ch => {
+
+    const item = document.createElement('div');
+
+    item.className = 'roadmap-item';
+
+    if (ch[2] !== 'Locked') {
+      item.classList.add('done');
+    }
+
+    const number = document.createElement('div');
+    number.className = 'number';
+    number.textContent = ch[0];
+
+    const title = document.createElement('div');
+    title.style.flex = '1';
+    title.textContent = ch[1];
+
+    const status = document.createElement('div');
+    status.style.fontSize = '11px';
+    status.style.color = '#b18dbb';
+
+    status.textContent =
+      ch[2] === 'Completed' ? '✓ Done' :
+      ch[2] === 'Unlocked' ? '♡ Unlocked' :
+      '🔒 Locked';
+
+    item.append(number, title, status);
+
+    list.appendChild(item);
+
+  });
+
+}
+
+renderRoadmap();
+
 
 // FLOATING HEARTS
 
@@ -412,7 +1116,7 @@ function createHeart() {
 
   heart.className = 'heart';
 
-  heart.innerHTML =
+  heart.textContent =
     symbols[Math.floor(Math.random() * symbols.length)];
 
   heart.style.left = Math.random() * 100 + 'vw';
@@ -437,9 +1141,7 @@ setInterval(createHeart, 600);
 function celebration() {
 
   for (let i = 0; i < 35; i++) {
-
     setTimeout(createHeart, i * 100);
-
   }
 
 }
